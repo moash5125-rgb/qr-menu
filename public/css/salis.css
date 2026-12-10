@@ -1,0 +1,2239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Mode - High-Contrast Crisp Alabaster (Zero Faded Borders/Text) */
+  --salis-surface: 238 242 247;
+  --salis-surface-lowest: 255 255 255;
+  --salis-surface-low: 255 255 255;
+  --salis-surface-container: 241 245 249;
+  --salis-surface-high: 226 232 240;
+  --salis-surface-highest: 203 213 225;
+  --salis-surface-bright: 255 255 255;
+  --salis-on-surface: 15 23 42;
+  --salis-on-surface-variant: 51 65 85;
+  --salis-outline: 71 85 105;
+  --salis-outline-variant: 148 163 184;
+
+  --salis-primary: 217 95 0;
+  --salis-on-primary: 255 255 255;
+  --salis-primary-container: 255 122 0;
+  --salis-on-primary-container: 255 255 255;
+  --salis-primary-fixed: 255 237 213;
+  --salis-on-primary-fixed: 124 45 18;
+  --salis-tertiary-container: 249 115 22;
+
+  --salis-secondary: 4 120 87;
+  --salis-on-secondary: 255 255 255;
+  --salis-secondary-container: 16 185 129;
+
+  --salis-error: 185 28 28;
+  --salis-on-error: 255 255 255;
+  --salis-error-container: 254 226 226;
+
+  /* Crystal Glass Defaults (Ethanol Lab VisionOS Liquid Glass Spec) */
+  --salis-glass-alpha: 0.22;
+  --salis-glass-tile-alpha: 0.27;
+  --salis-glass-blur: 10px;
+  --salis-bg-dim: 0.20;
+  --salis-font-family: 'Cairo';
+  --salis-font-scale: 1;
+  --salis-text-crisp-dark: 0 1px 1px rgba(0, 0, 0, 0.96), 0 -1px 1px rgba(0, 0, 0, 0.72), 1px 0 1px rgba(0, 0, 0, 0.72), -1px 0 1px rgba(0, 0, 0, 0.72), 0 2px 6px rgba(0, 0, 0, 0.88);
+  --salis-text-crisp-light: 0 1px 1px rgba(255, 255, 255, 0.96), 0 -1px 1px rgba(255, 255, 255, 0.82), 1px 0 1px rgba(255, 255, 255, 0.82), -1px 0 1px rgba(255, 255, 255, 0.82), 0 2px 5px rgba(255, 255, 255, 0.78);
+  --salis-text-crisp: var(--salis-text-crisp-light);
+}
+
+html.dark {
+  /* Dark Mode - Crisp Obsidian Amber (High-Contrast Borders & Typography) */
+  --salis-surface: 12 16 22;
+  --salis-surface-lowest: 8 11 16;
+  --salis-surface-low: 20 25 33;
+  --salis-surface-container: 26 32 42;
+  --salis-surface-high: 36 44 56;
+  --salis-surface-highest: 48 58 72;
+  --salis-surface-bright: 56 66 82;
+  --salis-on-surface: 241 245 249;
+  --salis-on-surface-variant: 203 213 225;
+  --salis-outline: 148 163 184;
+  --salis-outline-variant: 100 116 139;
+
+  --salis-primary: 255 182 139;
+  --salis-on-primary: 82 35 0;
+  --salis-primary-container: 255 122 0;
+  --salis-on-primary-container: 255 255 255;
+  --salis-primary-fixed: 255 219 200;
+  --salis-on-primary-fixed: 50 18 0;
+  --salis-tertiary-container: 255 122 35;
+
+  --salis-secondary: 78 222 163;
+  --salis-on-secondary: 0 56 36;
+  --salis-secondary-container: 0 165 114;
+
+  --salis-error: 254 162 154;
+  --salis-on-error: 105 0 5;
+  --salis-error-container: 127 29 29;
+  --salis-text-crisp: var(--salis-text-crisp-dark);
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+    font-size: calc(16px * var(--salis-font-scale, 1));
+    background-color: rgb(var(--salis-surface));
+    overscroll-behavior: none;
+    overflow-x: clip;
+  }
+  body, button, input, textarea, select {
+    font-family: var(--salis-font-family, 'Cairo'), 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  body {
+    width: 100%;
+    min-height: 100%;
+    background-color: rgb(var(--salis-surface));
+    background-image: var(--salis-solid-bg, none);
+    background-attachment: scroll;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    color: rgb(var(--salis-on-surface));
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-y;
+    overscroll-behavior: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  line-height: 1;
+  user-select: none;
+  overflow: hidden;
+  max-width: 1.4em;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   LUXURY HERO COVER — Photorealistic, Seamless 100vh Hero with Natural Scroll
+   ========================================================================== */
+.salis-hero-cover {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-height: 100svh;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  background-color: #0b0f19;
+  color: #ffffff;
+  padding: 1.25rem 1.25rem 2rem;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+@media (min-width: 768px) {
+  .hero-cover-top {
+    display: none !important;
+  }
+  header.salis-top-header {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   OFF-CANVAS SLIDE-OUT SIDEBAR DRAWER & BACKDROP
+   ========================================================================== */
+#menuViewDrawerBtn {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(var(--salis-outline-variant), 0.3);
+}
+
+.salis-sidebar-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.salis-sidebar-backdrop.is-open {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+#salisSideRail.salis-offcanvas-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 18.5rem;
+  max-width: 86vw;
+  z-index: 70;
+  transform: translateX(110%); /* Off-screen right in RTL */
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+  will-change: transform;
+  background-color: #05080f !important;
+  color: #f8fafc;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.92) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:not(.glass-ui):not(.dark) #salisSideRail.salis-offcanvas-drawer {
+  background-color: #070b14 !important;
+  color: #f8fafc;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+#salisSideRail .text-on-surface {
+  color: #f8fafc;
+}
+#salisSideRail .text-on-surface-variant {
+  color: #e2e8f0;
+}
+#salisSideRail .bg-surface-container {
+  background-color: #111827 !important;
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+#salisSideRail .bg-surface-container-high {
+  background-color: #1e293b !important;
+}
+
+[dir="ltr"] #salisSideRail.salis-offcanvas-drawer {
+  transform: translateX(-110%);
+}
+
+#salisSideRail.salis-offcanvas-drawer.is-open {
+  transform: translateX(0) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* ==========================================================================
+   STREET-TO-TABLE SCROLLYTELLING JOURNEY (GLASS MODE)
+   ========================================================================== */
+.salis-hero-journey {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 165svh;
+  min-height: 165svh;
+  background: transparent;
+  color: #ffffff;
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  .salis-hero-journey {
+    height: 185svh;
+    min-height: 185svh;
+  }
+}
+
+html:not(.glass-ui) .salis-hero-journey,
+html:not(.glass-ui) #salisBgStage,
+body.staff-screen-active #salisBgStage,
+body.staff-screen-active #salisHeroJourney {
+  display: none !important;
+}
+
+/* ==========================================================================
+   ADAPTIVE TOP NAVBAR (AUTO-HIDES ON ADMIN/KDS)
+   ========================================================================== */
+body.staff-screen-active #salisSlideNavbar {
+  display: none !important;
+}
+
+#salisSlideNavbar {
+  position: fixed;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  transform: translateY(-100%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease !important;
+  z-index: 60 !important;
+  background-color: rgba(11, 15, 25, 0.96) !important;
+  color: #f8fafc;
+  border-top: none !important;
+  border-inline: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 0 0 1.15rem 1.15rem !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55) !important;
+}
+
+html:not(.dark) #salisSlideNavbar {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  color: #0f172a !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12) !important;
+}
+
+html:not(.dark) #salisSlideNavbar .hero-action-pill:not(.bg-primary):not(.nav-track-pill) {
+  background: rgba(241, 245, 249, 0.95);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+#salisSlideNavbar .nav-track-pill {
+  background: rgba(6, 78, 59, 0.92) !important;
+  border-color: rgba(52, 211, 153, 0.55) !important;
+  color: #ecfdf5 !important;
+}
+
+html:not(.dark) #salisSlideNavbar .nav-track-pill {
+  background: #ecfdf5 !important;
+  border-color: rgba(5, 150, 105, 0.45) !important;
+  color: #065f46 !important;
+}
+
+html:not(.dark) #salisSlideNavbar .text-on-surface {
+  color: #0f172a;
+}
+
+#salisSlideNavbar.is-visible {
+  transform: translateY(0) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+@media (max-width: 639px) {
+  #salisSlideNavbar {
+    padding-left: 0.45rem !important;
+    padding-right: 0.45rem !important;
+    overflow-x: hidden !important;
+  }
+  #salisSlideNavbar #navTablePill {
+    display: none !important;
+  }
+  #salisSlideNavbar .hero-action-pill {
+    padding: 0.35rem 0.45rem !important;
+    gap: 0.2rem !important;
+    font-size: 0.72rem !important;
+    border-radius: 0.72rem !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  #salisSlideNavbar .nav-track-pill {
+    max-width: 5.1rem !important;
+    padding-inline: 0.45rem !important;
+  }
+}
+
+@media (min-width: 640px) {
+  #salisSlideNavbar {
+    top: 0.75rem !important;
+    left: 50% !important;
+    right: auto !important;
+    width: calc(100% - 2rem) !important;
+    max-width: 46rem !important;
+    transform: translate(-50%, -180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 1rem !important;
+  }
+  html:not(.dark) #salisSlideNavbar {
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  }
+  #salisSlideNavbar.is-visible {
+    transform: translate(-50%, 0) !important;
+  }
+}
+
+/* ==========================================================================
+   ADAPTIVE MENU SURFACES (SOLID LIGHT, SOLID DARK, STICKY CATEGORY BAR)
+   ========================================================================== */
+html:not(.glass-ui).dark #salisSignatureShowcase,
+html:not(.glass-ui).dark .salis-menu-hero-card,
+html:not(.glass-ui).dark .salis-dish-card {
+  background-color: rgb(var(--salis-surface-low)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.45) !important;
+}
+
+html:not(.glass-ui):not(.dark) #salisSignatureShowcase,
+html:not(.glass-ui):not(.dark) .salis-menu-hero-card,
+html:not(.glass-ui):not(.dark) .salis-dish-card {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.08) !important;
+}
+
+#mobileFloatingCartBar > div {
+  background-color: rgb(var(--salis-surface-lowest)) !important;
+  border: 1px solid rgb(var(--salis-outline-variant) / 0.45) !important;
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.dark #mobileFloatingCartBar > div {
+  background-color: rgba(14, 18, 26, 0.98) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Sticky Category Bar inside Customer Menu */
+.salis-sticky-cat-bar {
+  position: sticky;
+  top: 3.6rem;
+  z-index: 35;
+  padding: 0.45rem 0.5rem;
+  border-radius: 1rem;
+  background-color: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
+}
+@media (min-width: 640px) {
+  .salis-sticky-cat-bar {
+    top: 4.5rem;
+  }
+}
+html.dark .salis-sticky-cat-bar {
+  background-color: rgba(12, 16, 24, 0.96);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   COMPACT PERFECTLY-CENTERED SIGNATURE OFFERS SHOWCASE
+   ========================================================================== */
+#salisSignatureShowcase {
+  max-width: 54rem !important; /* 864px */
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100% !important;
+}
+
+.salis-journey-bg {
+  transform-origin: center center;
+  will-change: opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.salis-journey-card-content {
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.salis-hero-cover.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   CINEMATIC MENU & DISH CARD ENTRANCE ANIMATIONS
+   ========================================================================== */
+.salis-dish-card.salis-reveal-ready {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.97);
+}
+
+.salis-dish-card.salis-reveal-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.58s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .salis-dish-card.salis-reveal-ready,
+  .salis-dish-card.salis-reveal-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.menu-entering header {
+  animation: menuHeaderSlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.menu-entering #view-menu > div:first-child {
+  animation: menuContentFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.menu-entering #dishesList .salis-dish-card {
+  animation: dishCascadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.menu-entering #dishesList .salis-dish-card:nth-child(1) { animation-delay: 0.10s; }
+.menu-entering #dishesList .salis-dish-card:nth-child(2) { animation-delay: 0.16s; }
+.menu-entering #dishesList .salis-dish-card:nth-child(3) { animation-delay: 0.22s; }
+.menu-entering #dishesList .salis-dish-card:nth-child(4) { animation-delay: 0.28s; }
+.menu-entering #dishesList .salis-dish-card:nth-child(5) { animation-delay: 0.34s; }
+.menu-entering #dishesList .salis-dish-card:nth-child(6) { animation-delay: 0.40s; }
+
+@keyframes menuHeaderSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menuContentFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dishCascadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Photorealistic Atmospheric Backdrop */
+.hero-cover-bg-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-cover-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.85);
+  transform: none;
+  transition: transform 0.1s linear;
+}
+
+.hero-cover-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(11, 15, 25, 0.25) 0%, rgba(11, 15, 25, 0.65) 60%, rgba(11, 15, 25, 0.92) 100%);
+}
+
+.hero-cover-bottom-fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 38%;
+  background: linear-gradient(to bottom, transparent 0%, rgba(11, 15, 25, 0.7) 50%, rgb(var(--salis-surface, 12 16 22)) 100%);
+}
+
+/* Floating Top Bar */
+.hero-cover-top {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  animation: heroSlideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+@keyframes heroSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.4rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+html[dir="rtl"] .hero-brand-badge {
+  padding: 0.4rem 0.4rem 0.4rem 0.85rem;
+}
+
+.hero-logo-wrap {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.hero-brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-brand-pill-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.hero-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-table-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(255, 122, 0, 0.22);
+  border: 1px solid rgba(255, 122, 0, 0.45);
+  color: #ff9d42;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+html:not(.dark) #salisSlideNavbar .hero-table-pill {
+  background: rgba(255, 122, 0, 0.13);
+  border-color: rgba(194, 65, 12, 0.32);
+  color: #9a3412;
+}
+
+.hero-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  user-select: none;
+}
+
+.hero-action-pill:hover,
+.hero-action-pill:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.hero-menu-pill {
+  background: rgba(255, 122, 0, 0.28);
+  border-color: rgba(255, 122, 0, 0.55);
+  color: #ffb066;
+}
+
+.hero-menu-pill:hover {
+  background: rgba(255, 122, 0, 0.42);
+  border-color: rgba(255, 122, 0, 0.75);
+  color: #ffffff;
+}
+
+/* Center Luxury Invitation Card */
+.hero-cover-center {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 680px;
+  margin-block: auto;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.hero-center-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-kicker-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  opacity: 0;
+  animation: heroFadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+.hero-kicker-line {
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 176, 102, 0.7));
+}
+
+html[dir="rtl"] .hero-kicker-line:first-child {
+  background: linear-gradient(to left, transparent, rgba(255, 176, 102, 0.7));
+}
+
+.hero-kicker-text {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #ffb066;
+}
+
+.hero-title {
+  font-size: clamp(2.3rem, 7vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0 0 1rem;
+  letter-spacing: -0.01em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  animation: heroTitleReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+}
+
+@keyframes heroTitleReveal {
+  0% {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(28px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-tagline {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 520px;
+  margin: 0 auto 2rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  animation: heroFadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards;
+}
+
+.hero-cta-wrap {
+  opacity: 0;
+  animation: heroFadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.85s forwards;
+}
+
+.hero-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.95rem 2.25rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ff8c1a 0%, #e66000 100%);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 30px -6px rgba(255, 122, 0, 0.55), 0 0 0 1px rgba(255, 122, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.65s ease;
+}
+
+.hero-cta-btn:hover::before {
+  transform: translateX(100%);
+}
+
+.hero-cta-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 36px -4px rgba(255, 122, 0, 0.7), 0 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+.hero-cta-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.hero-cta-icon {
+  font-size: 1.35rem;
+}
+
+.hero-cta-arrow {
+  transition: transform 0.25s ease;
+}
+
+.hero-cta-btn:hover .hero-cta-arrow {
+  transform: translateX(4px);
+}
+
+html[dir="rtl"] .hero-cta-btn:hover .hero-cta-arrow {
+  transform: rotate(180deg) translateX(4px);
+}
+
+@keyframes heroFadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Bottom Swipe Indicator */
+.hero-cover-bottom {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  user-select: none;
+  opacity: 0;
+  animation: heroFadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hero-cover-bottom:hover {
+  transform: translateY(-2px);
+}
+
+.hero-swipe-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero-bounce-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: heroBounceSoft 2s infinite ease-in-out;
+}
+
+.hero-bounce-chevron {
+  font-size: 1.3rem;
+  color: #ffffff;
+}
+
+@keyframes heroBounceSoft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 640px) {
+  .salis-hero-cover {
+    padding: 1rem 0.85rem 1.25rem;
+  }
+  .hero-brand-pill-text {
+    display: none;
+  }
+  .hero-brand-badge {
+    padding: 0.3rem;
+  }
+  .hero-logo-wrap {
+    width: 2rem;
+    height: 2rem;
+  }
+  .hero-action-pill {
+    padding: 0.38rem 0.65rem;
+    font-size: 0.78rem;
+  }
+  .hero-tagline {
+    margin-bottom: 1.5rem;
+  }
+  .hero-cta-btn {
+    padding: 0.85rem 1.75rem;
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cover-bg,
+  .hero-cover-top,
+  .hero-kicker-wrap,
+  .hero-title,
+  .hero-tagline,
+  .hero-cta-wrap,
+  .hero-cover-bottom {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .hero-bounce-indicator {
+    animation: none !important;
+  }
+}
+
+
+/* Crisp Architectural Borders & Cards (Light + Dark Clarity) */
+.hairline {
+  border: 1px solid rgb(var(--salis-outline-variant) / 0.82);
+}
+
+html.dark .hairline {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+html:not(.dark):not(.glass-ui) .bg-surface-container-low.hairline,
+html:not(.dark):not(.glass-ui) .bg-surface-container.hairline {
+  box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.07);
+}
+
+/* Calm Harmonious Pastel/Velvet Surface Cards in Solid Mode when Dishes Have No Photo */
+html:not(.glass-ui) .salis-dish-card.no-img-card {
+  background: var(--salis-card-soft-bg, rgb(var(--salis-surface-low))) !important;
+  border-color: var(--salis-card-soft-border, rgb(var(--salis-outline-variant) / 0.72)) !important;
+}
+html:not(.glass-ui) .salis-dish-card.no-img-card:nth-child(even) {
+  background: var(--salis-card-soft-bg-alt, var(--salis-card-soft-bg, rgb(var(--salis-surface-low)))) !important;
+}
+
+html:not(.dark) input.hairline,
+html:not(.dark) select.hairline,
+html:not(.dark) textarea.hairline {
+  border-color: rgb(148 163 184 / 0.95);
+}
+
+html.dark input.hairline,
+html.dark select.hairline,
+html.dark textarea.hairline {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: rgb(var(--salis-on-surface)) !important;
+  transition: background-color 999999s ease-in-out 0s;
+}
+
+/* ==========================================================================
+   ETHANOL LAB REALISTIC VISIONOS LIQUID GLASSMORPHISM
+   ========================================================================== */
+html.glass-ui body {
+  background-color: #080b11 !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+html:not(.glass-ui) body,
+body.staff-screen-active {
+  background-color: rgb(var(--salis-surface)) !important;
+  background-image: var(--salis-solid-bg, none) !important;
+  background-attachment: scroll !important;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Staff Operational Screens (Admin & KDS) always stay crisp solid without glass background bleed */
+body.staff-screen-active .bg-surface-container-low {
+  background-color: rgb(var(--salis-surface-low)) !important;
+}
+body.staff-screen-active .bg-surface-container {
+  background-color: rgb(var(--salis-surface-container)) !important;
+}
+body.staff-screen-active .bg-surface-container-lowest {
+  background-color: rgb(var(--salis-surface-lowest)) !important;
+}
+body.staff-screen-active .bg-surface-container-high {
+  background-color: rgb(var(--salis-surface-high)) !important;
+}
+body.staff-screen-active .bg-surface-container-highest {
+  background-color: rgb(var(--salis-surface-highest)) !important;
+}
+body.staff-screen-active .hairline {
+  border-color: rgb(var(--salis-outline-variant) / 0.45) !important;
+  outline: none !important;
+}
+html.dark body.staff-screen-active .hairline {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Lock underlying page completely when Drawer or Modal is open */
+html.salis-scroll-locked,
+body.salis-scroll-locked {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+[id$="Modal"] {
+  overscroll-behavior: none !important;
+}
+
+[id$="Modal"] > div {
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+#salisCartSlideOver,
+#salisSideRail,
+#desktopCartItemsList,
+#mobileCartItemsList,
+#checkoutFormBody,
+#trackerBodyContent,
+[id$="Modal"] .overflow-y-auto {
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+#salisCartBackdrop,
+#salisSidebarBackdrop {
+  touch-action: none !important;
+  overscroll-behavior: none !important;
+}
+
+/* Disable transitions cleanly during RTL<->LTR or Light/Dark/Solid/Glass switches */
+html.salis-lang-switching .salis-offcanvas-drawer,
+html.salis-lang-switching .salis-cart-drawer,
+html.salis-lang-switching #salisSlideNavbar {
+  transition: none !important;
+}
+
+html.salis-theme-switching *,
+html.salis-theme-switching *::before,
+html.salis-theme-switching *::after {
+  transition: none !important;
+}
+
+#salisAppShell {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+#salisBgStage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  transform: translate3d(0, 0, 0);
+  contain: layout paint style;
+  background-color: #080b11;
+}
+
+.bg-fit-feather {
+  -webkit-mask-image: radial-gradient(ellipse 98% 98% at 50% 50%, #000 92%, transparent 100%);
+  mask-image: radial-gradient(ellipse 98% 98% at 50% 50%, #000 92%, transparent 100%);
+}
+
+.salis-vignette-dark {
+  background:
+    radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.75) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.25), transparent 30%, rgba(0, 0, 0, 0.35));
+}
+
+.salis-vignette-light {
+  background:
+    radial-gradient(ellipse at center, transparent 48%, rgba(15, 23, 42, 0.28) 100%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.16), transparent 30%, rgba(15, 23, 42, 0.12));
+}
+
+/* Dark Crystal Glass — Level 1: Structural Containers (Single Frosted Backdrop Blur) */
+html.glass-ui.dark body:not(.staff-screen-active) .bg-surface:not(body):not(#salisBgStage):not(#salisSideRail):not(#salisCartSlideOver),
+html.glass-ui.dark body:not(.staff-screen-active) .bg-surface\/95:not(body):not(#salisBgStage):not(#salisSideRail):not(#salisCartSlideOver),
+html.glass-ui.dark body:not(.staff-screen-active) .bg-surface-container-low:not([id$="Modal"] *):not(#salisCartSlideOver *):not(.salis-dish-card *):not(.salis-menu-hero-card *):not(#salisSignatureShowcase *),
+html.glass-ui.dark body:not(.staff-screen-active) .bg-surface-container-lowest:not([id$="Modal"] *):not(#salisCartSlideOver):not(#salisCartSlideOver *):not(.salis-dish-card *):not(.salis-menu-hero-card *):not(#salisSignatureShowcase *),
+html.glass-ui.dark body:not(.staff-screen-active) .bg-surface-container-lowest\/95:not([id$="Modal"] *):not(#salisCartSlideOver *):not(.salis-dish-card *),
+html.glass-ui.dark body:not(.staff-screen-active) .salis-menu-hero-card,
+html.glass-ui.dark body:not(.staff-screen-active) #salisSignatureShowcase,
+html.glass-ui.dark body:not(.staff-screen-active) .salis-sticky-cat-bar {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.11) 0%,
+      rgba(8, 13, 26, calc(0.24 + var(--salis-glass-alpha, 0.22) * 0.65)) 100%
+    ) !important;
+  backdrop-filter: blur(var(--salis-glass-blur, 10px)) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(var(--salis-glass-blur, 10px)) saturate(140%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 12px 28px -10px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Dark Crystal Glass — Dish Cards (Lightweight Single Blur — Zero Nested Blur) */
+html.glass-ui.dark body:not(.staff-screen-active) .salis-dish-card,
+html.glass-ui.dark body:not(.staff-screen-active) .salis-guest-card {
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(10, 16, 30, calc(0.30 + var(--salis-glass-alpha, 0.22) * 0.64)) 100%
+    ) !important;
+  backdrop-filter: blur(min(8px, var(--salis-glass-blur, 8px))) !important;
+  -webkit-backdrop-filter: blur(min(8px, var(--salis-glass-blur, 8px))) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 8px 20px -8px rgba(0, 0, 0, 0.45) !important;
+  contain: layout style;
+}
+
+/* Dark Crystal Glass — Level 2: Nested Tiles & Category Pills (Zero Nested Backdrop Blur) */
+html.glass-ui.dark body:not(.staff-screen-active) .bg-surface-container:not(#salisSideRail *):not(#salisCartSlideOver *),
+html.glass-ui.dark body:not(.staff-screen-active) .bg-surface-container-high:not(#salisSideRail *):not(#salisCartSlideOver *),
+html.glass-ui.dark body:not(.staff-screen-active) #categorySlider > button:not(.bg-primary-container) {
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(10, 16, 30, calc(0.32 + var(--salis-glass-alpha, 0.22) * 0.62)) 100%
+    ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 6px 16px -8px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.glass-ui.dark body:not(.staff-screen-active) .hairline:not(#salisSideRail):not(#salisSideRail *):not(#salisCartSlideOver):not(#salisCartSlideOver *) {
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+}
+
+html.glass-ui.dark body:not(.staff-screen-active) .salis-dish-card.hairline,
+html.glass-ui.dark body:not(.staff-screen-active) #categorySlider > button.hairline,
+html.glass-ui.dark body:not(.staff-screen-active) .bg-surface-container.hairline:not(#salisSideRail *):not(#salisCartSlideOver *) {
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+}
+
+/* Crisp Neutral Typography Contrast (Inside Menu only — never taint white hero captions) */
+html.glass-ui #view-menu h1, html.glass-ui #view-menu h2, html.glass-ui #view-menu h3, html.glass-ui #view-menu h4,
+html.glass-ui #salisSlideNavbar .brand-name {
+  text-shadow: var(--salis-text-crisp);
+}
+
+@media (min-width: 1024px) {
+  #desktopBillSidebar.is-cart-active {
+    display: flex !important;
+    position: sticky !important;
+    top: 1.5rem !important;
+    width: 21rem !important;
+    max-height: calc(100vh - 3rem) !important;
+    height: calc(100vh - 3rem) !important;
+    z-index: 25 !important;
+    flex-shrink: 0 !important;
+    transform: none !important;
+  }
+  #view-menu.has-fixed-cart {
+    padding-inline-end: 0 !important;
+  }
+}
+
+/* Keep desktop and mobile cart clean and off the hero */
+body.hero-visible #desktopBillSidebar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(12px) !important;
+}
+#desktopBillSidebar {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+@media (max-width: 767px) {
+  body.hero-visible header.salis-top-header {
+    display: none !important;
+  }
+}
+.text-on-primary-container,
+.text-on-secondary,
+.text-on-primary,
+.no-text-shadow {
+  text-shadow: none !important;
+}
+
+/* Light Crystal Glass — Level 1: Structural Polarized Ice Panels (Single Frosted Blur) */
+html.glass-ui:not(.dark) body:not(.staff-screen-active) .bg-surface:not(body):not(#salisBgStage):not(#salisSideRail):not(#salisCartSlideOver),
+html.glass-ui:not(.dark) body:not(.staff-screen-active) .bg-surface\/95:not(body):not(#salisBgStage):not(#salisSideRail):not(#salisCartSlideOver),
+html.glass-ui:not(.dark) body:not(.staff-screen-active) .bg-surface-container-low:not([id$="Modal"] *):not(#salisCartSlideOver *):not(.salis-dish-card *):not(.salis-menu-hero-card *):not(#salisSignatureShowcase *),
+html.glass-ui:not(.dark) body:not(.staff-screen-active) .bg-surface-container-lowest:not([id$="Modal"] *):not(#salisCartSlideOver):not(#salisCartSlideOver *):not(.salis-dish-card *):not(.salis-menu-hero-card *):not(#salisSignatureShowcase *),
+html.glass-ui:not(.dark) body:not(.staff-screen-active) .bg-surface-container-lowest\/95:not([id$="Modal"] *):not(#salisCartSlideOver *):not(.salis-dish-card *),
+html.glass-ui:not(.dark) body:not(.staff-screen-active) .salis-menu-hero-card,
+html.glass-ui:not(.dark) body:not(.staff-screen-active) #salisSignatureShowcase,
+html.glass-ui:not(.dark) body:not(.staff-screen-active) .salis-sticky-cat-bar {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, calc(0.45 + var(--salis-glass-alpha, 0.22) * 0.46)) 0%,
+      rgba(241, 245, 249, calc(0.35 + var(--salis-glass-alpha, 0.22) * 0.46)) 100%
+    ) !important;
+  backdrop-filter: blur(var(--salis-glass-blur, 10px)) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(var(--salis-glass-blur, 10px)) saturate(145%) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    0 12px 28px -10px rgba(15, 23, 42, 0.16) !important;
+}
+
+/* Light Crystal Glass — Dish Cards (Lightweight Single Blur — Zero Nested Blur) */
+html.glass-ui:not(.dark) body:not(.staff-screen-active) .salis-dish-card,
+html.glass-ui:not(.dark) body:not(.staff-screen-active) .salis-guest-card {
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, calc(0.50 + var(--salis-glass-alpha, 0.22) * 0.44)) 0%,
+      rgba(248, 250, 252, calc(0.40 + var(--salis-glass-alpha, 0.22) * 0.44)) 100%
+    ) !important;
+  backdrop-filter: blur(min(8px, var(--salis-glass-blur, 8px))) !important;
+  -webkit-backdrop-filter: blur(min(8px, var(--salis-glass-blur, 8px))) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 8px 20px -8px rgba(15, 23, 42, 0.14) !important;
+  contain: layout style;
+}
+
+/* Light Crystal Glass — Level 2: Nested Tiles & Category Pills (Zero Nested Backdrop Blur) */
+html.glass-ui:not(.dark) body:not(.staff-screen-active) .bg-surface-container:not(#salisSideRail *):not(#salisCartSlideOver *),
+html.glass-ui:not(.dark) body:not(.staff-screen-active) .bg-surface-container-high:not(#salisSideRail *):not(#salisCartSlideOver *),
+html.glass-ui:not(.dark) body:not(.staff-screen-active) #categorySlider > button:not(.bg-primary-container) {
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, calc(0.52 + var(--salis-glass-alpha, 0.22) * 0.42)) 0%,
+      rgba(248, 250, 252, calc(0.42 + var(--salis-glass-alpha, 0.22) * 0.42)) 100%
+    ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 6px 16px -8px rgba(15, 23, 42, 0.12) !important;
+}
+
+html.glass-ui:not(.dark) body:not(.staff-screen-active) .hairline:not(#salisSideRail):not(#salisSideRail *):not(#salisCartSlideOver):not(#salisCartSlideOver *) {
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  outline: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+/* Keep popup modal panels glassy yet always ultra-legible (Zero double-blur on backdrop) */
+[id$="Modal"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.glass-ui.dark [id$="Modal"] > div {
+  background: rgba(12, 18, 32, max(0.66, calc(var(--salis-glass-alpha, 0.22) + 0.36))) !important;
+  backdrop-filter: blur(min(14px, var(--salis-glass-blur, 10px))) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(min(14px, var(--salis-glass-blur, 10px))) saturate(145%) !important;
+}
+html.glass-ui:not(.dark) [id$="Modal"] > div {
+  background: rgba(255, 255, 255, max(0.82, calc(var(--salis-glass-alpha, 0.22) + 0.40))) !important;
+  backdrop-filter: blur(min(14px, var(--salis-glass-blur, 10px))) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(min(14px, var(--salis-glass-blur, 10px))) saturate(145%) !important;
+}
+html.glass-ui.dark [id$="Modal"] .bg-surface-container {
+  background: rgba(24, 32, 48, 0.90) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+html.glass-ui:not(.dark) [id$="Modal"] .bg-surface-container {
+  background: rgba(241, 245, 249, 0.95) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  outline: none !important;
+}
+
+/* Honor 0px Blur setting completely & disable glass blur on staff screens */
+html.glass-no-blur .bg-surface,
+html.glass-no-blur .bg-surface-container-low,
+html.glass-no-blur .bg-surface-container-lowest,
+html.glass-no-blur .salis-menu-hero-card,
+html.glass-no-blur #salisSignatureShowcase,
+html.glass-no-blur .salis-dish-card,
+html.glass-no-blur .salis-guest-card,
+html.glass-no-blur .salis-sticky-cat-bar,
+html.glass-no-blur [id$="Modal"] > div,
+html.glass-no-blur #salisSideRail,
+body.staff-screen-active .sticky {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Form inputs inside glass stay cleanly legible */
+html.glass-ui:not(.dark) input.hairline,
+html.glass-ui:not(.dark) select.hairline,
+html.glass-ui:not(.dark) textarea.hairline {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(15, 23, 42, 0.22) !important;
+  outline: none;
+}
+
+html.glass-ui.dark input.hairline,
+html.glass-ui.dark select.hairline,
+html.glass-ui.dark textarea.hairline {
+  background-color: rgba(8, 12, 22, 0.68) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Crisp Header Backing so scrolled content behind never bleeds through */
+html.glass-ui.dark header.bg-surface\/95 {
+  background: rgba(8, 13, 24, 0.94) !important;
+}
+html.glass-ui:not(.dark) header.bg-surface\/95 {
+  background: rgba(248, 250, 252, 0.95) !important;
+}
+
+/* Deep High-Contrast Cart Drawer & Modal Darkness (Zero Transparent Bleed) */
+#salisCartSlideOver {
+  background-color: #05080f !important;
+  color: #f8fafc !important;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: -18px 0 50px rgba(0, 0, 0, 0.92) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#salisCartSlideOver .text-on-surface {
+  color: #f8fafc !important;
+}
+#salisCartSlideOver .text-on-surface-variant {
+  color: #cbd5e1 !important;
+}
+#salisCartSlideOver .bg-surface-container {
+  background-color: #111827 !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+#salisCartSlideOver .bg-surface-container-high {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+#salisCartSlideOver .bg-surface-container-lowest {
+  background-color: #0a0f1a !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+#salisCartSlideOver .hairline {
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  outline: none !important;
+}
+html:not(.dark) #salisCartSlideOver .text-primary,
+html:not(.dark) #salisSideRail .text-primary {
+  color: #fb923c !important;
+}
+html:not(.dark) #salisCartSlideOver .text-secondary,
+html:not(.dark) #salisSideRail .text-secondary {
+  color: #34d399 !important;
+}
+html:not(.dark) #salisCartSlideOver .bg-primary,
+html:not(.dark) #salisSideRail .bg-primary-container {
+  background-color: #ff7a00 !important;
+  color: #ffffff !important;
+}
+
+html.glass-ui.dark #desktopBillSidebar,
+html.glass-ui.dark #cartModal > div,
+html.glass-ui.dark #mobileFloatingCartBar > div {
+  background: rgba(5, 8, 15, max(0.96, var(--salis-cart-alpha, 0.96))) !important;
+}
+html.glass-ui:not(.dark) #desktopBillSidebar,
+html.glass-ui:not(.dark) #cartModal > div,
+html.glass-ui:not(.dark) #mobileFloatingCartBar > div {
+  background: rgba(255, 255, 255, max(0.96, var(--salis-cart-alpha, 0.96))) !important;
+}
+html:not(.glass-ui).dark #desktopBillSidebar,
+html:not(.glass-ui).dark #cartModal > div {
+  background: #060911 !important;
+}
+html:not(.glass-ui):not(.dark) #desktopBillSidebar,
+html:not(.glass-ui):not(.dark) #cartModal > div {
+  background: #ffffff !important;
+}
+
+/* Smooth Animated Category Carousel + Dish Cards */
+.salis-cat-rail {
+  scroll-snap-type: x proximity;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+}
+.salis-cat-card {
+  scroll-snap-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.salis-cat-card:hover {
+  transform: translateY(-2px);
+}
+.salis-dish-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.salis-dish-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(var(--salis-primary-container), 0.35);
+}
+.salis-dish-card:active {
+  transform: scale(0.985);
+}
+
+/* Custom Range Sliders (Ethanol Lab Precision Style) */
+.range-salis {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgb(var(--salis-outline-variant) / 0.55);
+  border: 1px solid rgb(var(--salis-outline) / 0.35);
+  outline: none;
+  cursor: pointer;
+}
+.range-salis::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: rgb(var(--salis-primary-container));
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+/* Smooth lightweight view switching */
+.spa-view.hidden {
+  display: none !important;
+}
+
+/* Custom thin scrollbar for tables & drawers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--salis-outline) / 0.45);
+  border-radius: 9999px;
+}
+
+/* Circular Floating Luxury (+) Button */
+.salis-add-plus-btn {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff8c1a 0%, #e66000 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(255, 122, 0, 0.45);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.salis-add-plus-btn:hover {
+  transform: scale(1.12) rotate(90deg);
+  box-shadow: 0 6px 20px rgba(255, 122, 0, 0.65);
+}
+
+.salis-add-plus-btn:active {
+  transform: scale(0.92);
+}
+
+/* Cart bounce pop micro-animation */
+.cart-bounce-pop {
+  animation: cartPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes cartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* Flying Item Orb */
+.salis-flying-orb {
+  position: fixed;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffb066 10%, #ff7a00 80%);
+  box-shadow: 0 0 16px rgba(255, 122, 0, 0.8), 0 0 28px rgba(255, 176, 102, 0.6);
+  z-index: 9999;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.65s ease;
+}
+
+/* Modal Spring & Backdrop Animations */
+.salis-modal-backdrop {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: modalFadeIn 0.3s ease-out both;
+}
+
+.salis-modal-content {
+  animation: modalScaleUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalScaleUp {
+  from { opacity: 0; transform: scale(0.94) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ==========================================================================
+   TORUSKIT CAFE MENU — Interactive Booklet & Magazine Flip View
+   ========================================================================== */
+.torus-magazine-wrap {
+  width: 100%;
+  position: relative;
+}
+
+.torus-pages-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.5rem 0.25rem 1.5rem;
+  cursor: grab;
+}
+
+.torus-pages-track:active {
+  cursor: grabbing;
+}
+
+.torus-magazine-page {
+  flex: 0 0 100%;
+  min-width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  border-radius: 1.75rem;
+  background: rgb(var(--salis-surface-container-low) / 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgb(var(--salis-outline-variant) / 0.7);
+  padding: 1.5rem;
+  box-sizing: border-box;
+  box-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.torus-page-hero-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid rgb(var(--salis-outline-variant) / 0.4);
+}
+
+.torus-dish-spread {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .torus-dish-spread {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .torus-dish-spread {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.torus-dish-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: rgb(var(--salis-surface-container) / 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgb(var(--salis-outline-variant) / 0.5);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.torus-dish-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  border-color: rgb(var(--salis-primary-container) / 0.6);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(var(--salis-primary-container), 0.3);
+}
+
+.torus-dish-card:active {
+  transform: scale(0.985);
+}
+
+.torus-page-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgb(var(--salis-outline-variant) / 0.5);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.torus-page-dot.active {
+  width: 24px;
+  background: rgb(var(--salis-primary-container));
+  box-shadow: 0 0 10px rgba(var(--salis-primary), 0.55);
+}
+
+/* ==========================================================================
+   ATMOSPHERIC CANVASES, 360° TURNTABLE PLATTER & 3D BOOKLET PHYSICS
+   ========================================================================== */
+#salisAtmosphereCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+@keyframes ringRotateClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ringRotateCounter {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.salis-platter-ring-cw {
+  animation: ringRotateClockwise 34s linear infinite;
+}
+
+.salis-platter-ring-ccw {
+  animation: ringRotateCounter 44s linear infinite;
+}
+
+.salis-turntable-disc {
+  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.salis-turntable-disc:hover {
+  box-shadow: 0 20px 45px -12px rgba(255, 122, 0, 0.45);
+}
+
+.salis-turntable-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.05) 45%, transparent 60%);
+  mix-blend-mode: overlay;
+}
+
+@keyframes pulseRipple {
+  0% { box-shadow: 0 0 0 0 rgba(255, 122, 0, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 122, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 122, 0, 0); }
+}
+
+.salis-journey-node {
+  box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.18);
+}
+
+/* ==========================================================================
+   LUXURY BOOKLET SPREAD STUDIO — Smooth Modern Slide & Cross-Fade
+   ========================================================================== */
+.salis-booklet-stage {
+  position: relative;
+  width: 100%;
+}
+
+.salis-booklet-spread {
+  background: linear-gradient(145deg, rgba(16, 20, 30, 0.98), rgba(9, 12, 18, 0.99));
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.08);
+}
+
+.salis-book-spine {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.6) 0%, rgba(212, 175, 55, 0.12) 48%, rgba(0, 0, 0, 0.6) 100%);
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.8);
+}
+
+.salis-booklet-page {
+  transition: opacity 0.22s ease-out, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.booklet-slide-next {
+  animation: bookletSlideNext 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.booklet-slide-prev {
+  animation: bookletSlidePrev 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes bookletSlideNext {
+  0% {
+    opacity: 0.25;
+    transform: translateX(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bookletSlidePrev {
+  0% {
+    opacity: 0.25;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ==========================================================================
+   SIGNATURE OFFER 360° TURNTABLE CAROUSEL TRANSITIONS
+   ========================================================================== */
+.signature-offer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: rgba(var(--salis-outline-variant), 0.45);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.signature-offer-dot.active {
+  width: 22px;
+  background: rgb(var(--salis-primary));
+  box-shadow: 0 0 8px rgba(var(--salis-primary), 0.5);
+}
+
+.signature-slide-next {
+  animation: sigSlideNext 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.signature-slide-prev {
+  animation: sigSlidePrev 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sigSlideNext {
+  0% {
+    opacity: 0.25;
+    transform: translateX(25px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes sigSlidePrev {
+  0% {
+    opacity: 0.25;
+    transform: translateX(-25px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   CINEMATIC VENUE MEDIA GALLERY & GUEST SOCIAL POLAROID WALL
+   ========================================================================== */
+.salis-venue-media-card {
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.salis-venue-media-card:hover {
+  border-color: rgba(212, 175, 55, 0.65);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px -8px rgba(0, 0, 0, 0.75), 0 0 18px rgba(212, 175, 55, 0.15);
+}
+
+.salis-guest-card {
+  background: rgb(var(--salis-surface-low));
+  border: 1px solid rgb(var(--salis-outline-variant) / 0.45);
+  border-radius: 1.25rem;
+  padding: 0.75rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+html.dark:not(.glass-ui) .salis-guest-card {
+  background: linear-gradient(145deg, rgba(22, 28, 40, 0.95), rgba(13, 17, 26, 0.98));
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.salis-guest-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(var(--salis-primary-container) / 0.6);
+  box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.35);
+}
+
+.salis-polaroid-frame {
+  position: relative;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  aspect-ratio: 1/1;
+  background: #000;
+  width: 100%;
+}
+
+.salis-polaroid-watermark {
+  position: absolute;
+  bottom: 6px;
+  inset-x: 8px;
+  font-size: 9px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   OFF-CANVAS SLIDE-OVER FLOATING CART DRAWER
+   ========================================================================== */
+.salis-cart-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 75;
+  width: 100%;
+  max-width: 440px;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+[dir="rtl"] .salis-cart-drawer {
+  left: 0;
+  right: auto;
+  transform: translateX(-100%);
+}
+
+[dir="rtl"] .salis-cart-drawer.is-open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+[dir="ltr"] .salis-cart-drawer {
+  right: 0;
+  left: auto;
+  transform: translateX(100%);
+}
+
+[dir="ltr"] .salis-cart-drawer.is-open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.salis-cart-backdrop {
+  pointer-events: none;
+}
+
+.salis-cart-backdrop.is-open {
+  display: block !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* Print Styles for 300 DPI QR Table Tents & Mise Thermal Z-Report */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printableQrArea,
+  #printableQrArea *,
+  #miseZReportPrintArea,
+  #miseZReportPrintArea * {
+    visibility: visible !important;
+  }
+  #printableQrArea,
+  #miseZReportPrintArea {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  #printableQrArea {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
+    padding: 12px !important;
+  }
+}
+
+/* ==========================================================================
+   HYBRID LIQUID GLASS (SELECTIVE REFRACTION + SAFARI FROSTED FALLBACK)
+   ========================================================================== */
+html.glass-ui .liquid-refract-pill,
+html.glass-ui .liquid-refract-bar {
+  backdrop-filter: blur(14px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.10),
+    0 12px 30px -10px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.glass-ui.salis-refraction-ready:not(.glass-no-blur) .liquid-refract-pill,
+html.glass-ui.salis-refraction-ready:not(.glass-no-blur) .liquid-refract-bar {
+  backdrop-filter: blur(8px) saturate(175%) url(#salis-liquid-refract) !important;
+}
+
+/* ==========================================================================
+   DIVERSIFIED EDITORIAL MENU LAYOUT (CAROUSEL + SPOTLIGHT + 2-COL GRID)
+   ========================================================================== */
+.salis-h-carousel {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  padding: 0.25rem 0.1rem 0.65rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.salis-h-card {
+  flex: 0 0 74%;
+  max-width: 280px;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .salis-h-card {
+    flex: 0 0 44%;
+    max-width: 300px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .salis-h-card {
+    flex: 0 0 31%;
+    max-width: 320px;
+  }
+}
+
+.salis-spotlight-card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.85rem;
+}
+
+/* ==========================================================================
+   CUSTOMER ORDER TRACKER TIMELINE (SLEEK 4-STEP STAGE INDICATOR)
+   ========================================================================== */
+.salis-stage-node {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.salis-stage-node.is-active {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.22), 0 8px 18px -6px rgba(255, 122, 0, 0.5);
+}
+
+.salis-stage-node.is-done {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+/* ==========================================================================
+   MISE HOSPITALITY COMMAND CENTER (PASS / FLOOR / MENU 86 / SALES Z-REPORT)
+   ========================================================================== */
+.mise-shell {
+  background: #0d0f12;
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mise-panel {
+  background: #14171c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mise-panel-soft {
+  background: #1a1e24;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.mise-rail-stage {
+  position: relative;
+  background:
+    linear-gradient(180deg, #1b1e23 0%, #2c3038 14%, #3c414b 45%, #2a2e35 76%, #181a1f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.mise-rail-bar {
+  height: 11px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #e5e7eb 0%, #9ca3af 45%, #6b7280 75%, #d1d5db 100%);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.mise-rail-shelf {
+  height: 18px;
+  background: linear-gradient(180deg, #d1d5db 0%, #9ca3af 55%, #4b5563 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 -4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.mise-ticket {
+  position: relative;
+  width: 146px;
+  min-width: 146px;
+  background: linear-gradient(180deg, #fcfbf7 0%, #f3f1ea 100%);
+  color: #16181d;
+  border-radius: 3px 3px 0 0;
+  padding: 10px 10px 18px;
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+  cursor: pointer;
+  transform-origin: top center;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% calc(100% - 7px),
+    95% 100%, 90% calc(100% - 6px), 85% 100%, 80% calc(100% - 6px),
+    75% 100%, 70% calc(100% - 6px), 65% 100%, 60% calc(100% - 6px),
+    55% 100%, 50% calc(100% - 6px), 45% 100%, 40% calc(100% - 6px),
+    35% 100%, 30% calc(100% - 6px), 25% 100%, 20% calc(100% - 6px),
+    15% 100%, 10% calc(100% - 6px), 5% 100%, 0% calc(100% - 7px)
+  );
+}
+
+.mise-ticket:hover {
+  transform: translateY(-2px);
+}
+
+.mise-ticket.is-selected {
+  outline: 2.5px solid #ff7a00;
+  outline-offset: 2px;
+  transform: translateY(3px) scale(1.02);
+  box-shadow: 0 18px 34px -8px rgba(0, 0, 0, 0.88), 0 0 0 4px rgba(255, 122, 0, 0.25);
+  z-index: 10;
+}
+
+.mise-ticket.is-late {
+  border-inline-start: 3.5px solid #dc2626;
+}
+
+.mise-ticket-rail-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  overflow-x: auto;
+  padding: 0 0.75rem 1.25rem;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+
+.mise-z-receipt {
+  background: linear-gradient(180deg, #faf9f5 0%, #efede5 100%);
+  color: #17191e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  padding: 1.35rem 1.15rem;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.8);
+  clip-path: polygon(
+    0% 6px, 4% 0%, 8% 6px, 12% 0%, 16% 6px, 20% 0%, 24% 6px, 28% 0%, 32% 6px, 36% 0%,
+    40% 6px, 44% 0%, 48% 6px, 52% 0%, 56% 6px, 60% 0%, 64% 6px, 68% 0%, 72% 6px, 76% 0%,
+    80% 6px, 84% 0%, 88% 6px, 92% 0%, 96% 6px, 100% 0%,
+    100% calc(100% - 6px), 96% 100%, 92% calc(100% - 6px), 88% 100%, 84% calc(100% - 6px),
+    80% 100%, 76% calc(100% - 6px), 72% 100%, 68% calc(100% - 6px), 64% 100%, 60% calc(100% - 6px),
+    56% 100%, 52% calc(100% - 6px), 48% 100%, 44% calc(100% - 6px), 40% 100%, 36% calc(100% - 6px),
+    32% 100%, 28% calc(100% - 6px), 24% 100%, 20% calc(100% - 6px), 16% 100%, 12% calc(100% - 6px),
+    8% 100%, 4% calc(100% - 6px), 0% 100%
+  );
+}
+
+.mise-floor-table {
+  position: relative;
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.mise-floor-table:hover {
+  transform: translateY(-2px);
+}
+
+.mise-spindle {
+  position: relative;
+  width: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.mise-spindle-rod {
+  width: 2.5px;
+  height: 54px;
+  background: linear-gradient(90deg, #9ca3af, #f9fafb, #6b7280);
+  border-radius: 999px;
+}
+
+.mise-spindle-stack {
+  width: 52px;
+  height: 16px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f7f5ee 0%, #dcd8cc 100%);
+  border-bottom: 4px solid #b4b0a4;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   THREE.JS STAGE, SPATIAL BROWSING, TOUCHABLE LENS & AI-DESIGN-SKILLS POLISH
+   ========================================================================== */
+.salis-dish-card {
+  --salis-card-r: 18px;
+  --salis-card-p: 10px;
+  border-radius: var(--salis-card-r);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.salis-dish-card .salis-card-media {
+  border-radius: calc(var(--salis-card-r) - var(--salis-card-p));
+}
+
+.salis-dish-card h4,
+#salisHeroJourney h1,
+#salisHeroJourney h2,
+#salisTaglineText {
+  text-wrap: balance;
+}
+
+.salis-dish-card p,
+#salisHeroJourney p {
+  text-wrap: pretty;
+}
+
+.salis-reveal-word {
+  display: inline-block;
+  margin-inline-end: 0.24em;
+  opacity: 0.25;
+  transform: translate3d(0, 4px, 0);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.salis-reveal-word.is-lit {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.salis-spatial-stage {
+  perspective: 1100px;
+}
+
+.salis-spatial-peek {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  transform: scale(0.84) translateZ(-40px);
+  opacity: 0.62;
+}
+
+.salis-spatial-peek:hover {
+  opacity: 0.96;
+  transform: scale(0.94) translateZ(-8px);
+}
+
+.salis-touch-lens {
+  position: relative;
+}
+
+.salis-touch-lens-glint {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  border-radius: inherit;
+  transition: opacity 0.22s ease;
+  background: radial-gradient(circle 88px at var(--lx, 50%) var(--ly, 50%), rgba(255, 255, 255, 0.32) 0%, rgba(255, 165, 80, 0.14) 38%, rgba(0, 0, 0, 0) 72%);
+}
+
+.salis-touch-lens.is-lens-active .salis-touch-lens-glint {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .salis-reveal-word {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .salis-touch-lens-glint {
+    display: none !important;
+  }
+}

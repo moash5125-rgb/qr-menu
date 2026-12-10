@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    { "source": "/admin.html", "destination": "/#admin", "permanent": false },
+    { "source": "/kds.html", "destination": "/#kds", "permanent": false },
+    { "source": "/games.html", "destination": "/#arcade", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" }
+  ]
+}
+

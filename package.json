@@ -1,0 +1,47 @@
+{
+  "name": "restaurant-qr-menu-system",
+  "version": "1.0.0",
+  "description": "Smart Dine-In QR Restaurant Menu, Offline/Online Self-Ordering, Wait-Time Games, KDS and POS Integration",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "build": "npm run build:css",
+    "build:css": "tailwindcss -i ./public/css/salis.css -o ./public/css/salis.built.css --minify"
+  },
+  "keywords": [
+    "restaurant",
+    "qr-menu",
+    "pos-sync",
+    "kds",
+    "esc-pos",
+    "pwa",
+    "offline"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "dependencies": {
+    "@formkit/auto-animate": "^0.11.0",
+    "canvas-confetti": "^1.9.4",
+    "chart.js": "^4.6.2",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "gsap": "^3.15.1",
+    "lucide": "^1.82.0",
+    "motion": "^14.14.0",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^10.5.0",
+    "pdf-parse": "^2.4.5",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "sortablejs": "^1.15.7",
+    "tailwindcss-animate": "^1.0.7",
+    "tesseract.js": "^7.0.0",
+    "three": "^0.187.0",
+    "ws": "^8.18.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#181C21"/>
+  <circle cx="200" cy="145" r="74" fill="#272A30" stroke="#FF7A00" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="200" cy="145" r="52" fill="#101419"/>
+  <path d="M180 120v24c0 6 4 10 10 10v22a4 4 0 0 0 8 0v-22c6 0 10-4 10-10v-24h-5v20h-5v-20h-6v20h-5v-20h-7Z" fill="#FFB68B"/>
+  <text x="200" y="252" text-anchor="middle" fill="#A78B7C" font-family="sans-serif" font-size="14" font-weight="700">SaliS Dine</text>
+</svg>
+
